@@ -52,7 +52,8 @@ async function claim(id: string): Promise<Contato | null> {
 }
 
 async function sendEmail(c: Contato) {
-  const user = env("GMAIL_USER"), pass = env("GMAIL_APP_PASSWORD"), to = env("NOTIFY_EMAILS");
+  const user = env("GMAIL_USER").trim(), to = env("NOTIFY_EMAILS").trim();
+  const pass = env("GMAIL_APP_PASSWORD").replace(/\s+/g, ""); // o Google exibe a senha com espaços
   if (!user || !pass || !to) return "e-mail: secrets ausentes (ignorado)";
   const tx = nodemailer.createTransport({ host: "smtp.gmail.com", port: 465, secure: true, auth: { user, pass } });
   const quando = new Date(c.criado_em).toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo" });
