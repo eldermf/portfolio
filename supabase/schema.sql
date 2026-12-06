@@ -72,3 +72,39 @@ create trigger contatos_limite_envio_trg
 --     from public.contatos where not lido order by criado_em desc;
 -- Marcar como lida:
 --   update public.contatos set lido = true where id = '<uuid>';
+
+-- ══════════════════════════════════════════════════════════════════
+-- v1.1 — Notificação de novas mensagens (e-mail + WhatsApp)
+-- Gatilho AFTER INSERT → pg_net → Edge Function `notificar-contato`
+-- (código em supabase/functions/notificar-contato/index.ts).
+-- Só o id viaja na chamada; a função busca a linha com a service role
+-- e marca `notificado_em`, então cada mensagem é avisada uma única vez.
+-- ══════════════════════════════════════════════════════════════════
+create extension if not exists pg_net with schema extensions;
+
+alter table public.contatos add column notificado_em timestamptz;
+
+-- (a função contatos_limite_envio também passou a limitar 30 mensagens/hora no total)
+
+create or replace function public.contatos_notificar()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $$
+begin
+  perform net.http_post(
+    url     := 'https://byflpfdwmubvufaettii.supabase.co/functions/v1/notificar-contato',
+    body    := jsonb_build_object('id', new.id),
+    headers := '{"Content-Type":"application/json"}'::jsonb,
+    timeout_milliseconds := 10000
+  );
+  return new;
+end;
+$$;
+
+revoke execute on function public.contatos_notificar() from public, anon, authenticated;
+
+create trigger contatos_notificar_trg
+  after insert on public.contatos
+  for each row execute function public.contatos_notificar();

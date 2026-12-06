@@ -213,7 +213,7 @@
     projetos: () => { setTimeout(() => goTo("#portfolio"), 300); return '<span class="t-ok">cd ~/projetos …</span>'; },
     contato:  () => { setTimeout(() => goTo("#contato"), 300);  return '<span class="t-ok">abrindo o cliente de e-mail… (brincadeira, rolando até o formulário)</span>'; },
     theme: () => { toggleTheme(); return `tema: <span class="t-acc">${html.getAttribute("data-theme") === "dark" ? "Catppuccin Frappé" : "Catppuccin Latte"}</span>`; },
-    fastfetch: () => $(".terminal-body .t-out").innerHTML.split("\n").slice(1, 10).join("\n"),
+    fastfetch: () => $(".terminal-body .t-out").innerHTML.split("\n").slice(1, 15).join("\n"),
     neofetch: () => '<span class="t-dim">neofetch foi arquivado — usando fastfetch:</span>\n' + COMMANDS.fastfetch(),
     ls: () => '<span class="t-path">Documentos/</span>  <span class="t-path">Projetos/</span>  <span class="t-path">artigos/</span>  <span class="t-path">.config/</span>  curriculo.pdf',
     pwd: () => "/home/eldermf",

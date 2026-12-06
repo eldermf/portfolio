@@ -53,7 +53,8 @@ portfolio/
 │   ├── og-image.png      # Prévia para redes sociais (1200×630)
 │   └── favicon.svg
 ├── supabase/
-│   └── schema.sql        # Tabela, RLS, grants e gatilho anti-spam
+│   ├── schema.sql        # Tabela, RLS, grants, anti-spam e gatilho de notificação
+│   └── functions/notificar-contato/index.ts  # E-mail + WhatsApp
 ├── .nojekyll
 ├── LICENSE
 └── README.md
@@ -94,6 +95,8 @@ O formulário grava na tabela `public.contatos` do projeto **portfolio-eldermf**
 - **Row Level Security** ligado; o papel `anon` tem apenas `INSERT` (por coluna). Ninguém consegue ler, alterar ou apagar mensagens pelo site.
 - A chave usada no `script.js` é a **chave publicável** (`sb_publishable_…`), feita para ficar no front-end. A chave `service_role` **nunca** deve ir para o repositório.
 - Gatilho `contatos_limite_envio` bloqueia mais de 3 mensagens do mesmo e-mail em 10 minutos.
+
+**Notificações:** a cada nova mensagem, o gatilho `contatos_notificar` chama a Edge Function `notificar-contato`, que envia um e-mail (Gmail SMTP) e um aviso no WhatsApp (CallMeBot). Os dados de acesso ficam nos *secrets* da função (`GMAIL_USER`, `GMAIL_APP_PASSWORD`, `NOTIFY_EMAILS`, `WHATSAPP_PHONE`, `CALLMEBOT_APIKEY`), nunca no repositório.
 
 **Como ler as mensagens:** painel do Supabase → *Table Editor* → `contatos`, ou no *SQL Editor*:
 

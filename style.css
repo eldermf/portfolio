@@ -288,7 +288,7 @@ code, .mono { font-family: var(--mono); font-size: .88em; }
 .t-cmd    { color: #a6d189; }
 .t-key    { color: #ca9ee6; font-weight: 700; }
 .t-val    { color: #c6d0f5; }
-.t-logo   { color: #8caaee; font-weight: 700; }
+.t-user   { color: #8caaee; font-weight: 700; }
 .t-heart  { color: #e78284; }
 .t-hint   { color: #838ba7; }
 .t-hint b { color: #e5c890; font-weight: 500; }
