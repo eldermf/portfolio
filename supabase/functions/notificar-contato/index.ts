@@ -5,13 +5,15 @@
    Description : Edge Function called by the database trigger
                  `contatos_notificar` after each new contact message.
                  It claims the row once (notificado_em IS NULL), then
-                 sends an e-mail (Gmail SMTP, port 465) and a WhatsApp
-                 message (CallMeBot). Each channel is optional: if its
-                 secrets are missing it is simply skipped.
+                 sends an e-mail (Gmail SMTP, port 465), a Telegram
+                 message (Bot API) and a WhatsApp message (CallMeBot).
+                 Each channel is optional: if its secrets are missing
+                 it is simply skipped.
    Secrets     : GMAIL_USER, GMAIL_APP_PASSWORD, NOTIFY_EMAILS,
+                 TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID,
                  WHATSAPP_PHONE, CALLMEBOT_APIKEY
                  (SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY are built in)
-   Version     : 1.0.0 (2026-12)
+   Version     : 1.1.0 (2026-12)
    ══════════════════════════════════════════════════════════════════ */
 
 import nodemailer from "npm:nodemailer@6.9.16";
@@ -76,6 +78,24 @@ async function sendEmail(c: Contato) {
   return "e-mail: enviado";
 }
 
+async function sendTelegram(c: Contato) {
+  const token = env("TELEGRAM_BOT_TOKEN").trim(), chat = env("TELEGRAM_CHAT_ID").trim();
+  if (!token || !chat) return "telegram: secrets ausentes (ignorado)";
+  const msg = c.mensagem.length > 3000 ? c.mensagem.slice(0, 3000) + "…" : c.mensagem;
+  const text =
+    `📨 <b>Novo contato no portfólio</b>\n\n` +
+    `<b>Nome:</b> ${esc(c.nome)}\n<b>E-mail:</b> ${esc(c.email)}\n` +
+    `<b>Assunto:</b> ${esc(ASSUNTOS[c.assunto] ?? c.assunto)}\n\n${esc(msg)}`;
+  const r = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ chat_id: chat, text, parse_mode: "HTML", disable_web_page_preview: true }),
+  });
+  const j = await r.json();
+  if (!j.ok) throw new Error(`Telegram: ${j.description ?? r.status}`);
+  return "telegram: enviado";
+}
+
 async function sendWhatsApp(c: Contato) {
   const phone = env("WHATSAPP_PHONE"), key = env("CALLMEBOT_APIKEY");
   if (!phone || !key) return "whatsapp: secrets ausentes (ignorado)";
@@ -94,7 +114,7 @@ Deno.serve(async (req) => {
     const { id } = await req.json();
     const contato = await claim(String(id ?? ""));
     if (!contato) return new Response(JSON.stringify({ ok: true, skipped: true }), { headers: { "Content-Type": "application/json" } });
-    const results = await Promise.allSettled([sendEmail(contato), sendWhatsApp(contato)]);
+    const results = await Promise.allSettled([sendEmail(contato), sendTelegram(contato), sendWhatsApp(contato)]);
     const report = results.map((r) => (r.status === "fulfilled" ? r.value : `erro: ${r.reason}`));
     console.log(JSON.stringify({ id: contato.id, report }));
     return new Response(JSON.stringify({ ok: true, report }), { headers: { "Content-Type": "application/json" } });

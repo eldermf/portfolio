@@ -96,7 +96,7 @@ O formulário grava na tabela `public.contatos` do projeto **portfolio-eldermf**
 - A chave usada no `script.js` é a **chave publicável** (`sb_publishable_…`), feita para ficar no front-end. A chave `service_role` **nunca** deve ir para o repositório.
 - Gatilho `contatos_limite_envio` bloqueia mais de 3 mensagens do mesmo e-mail em 10 minutos.
 
-**Notificações:** a cada nova mensagem, o gatilho `contatos_notificar` chama a Edge Function `notificar-contato`, que envia um e-mail (Gmail SMTP) e um aviso no WhatsApp (CallMeBot). Os dados de acesso ficam nos *secrets* da função (`GMAIL_USER`, `GMAIL_APP_PASSWORD`, `NOTIFY_EMAILS`, `WHATSAPP_PHONE`, `CALLMEBOT_APIKEY`), nunca no repositório.
+**Notificações:** a cada nova mensagem, o gatilho `contatos_notificar` chama a Edge Function `notificar-contato`, que envia um e-mail (Gmail SMTP), um aviso no Telegram (Bot API) e, opcionalmente, no WhatsApp (CallMeBot). Os dados de acesso ficam nos *secrets* da função (`GMAIL_USER`, `GMAIL_APP_PASSWORD`, `NOTIFY_EMAILS`, `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`, `WHATSAPP_PHONE`, `CALLMEBOT_APIKEY`), nunca no repositório.
 
 **Como ler as mensagens:** painel do Supabase → *Table Editor* → `contatos`, ou no *SQL Editor*:
 
