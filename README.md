@@ -9,14 +9,14 @@
 [![Site no ar](https://img.shields.io/badge/🌍_site-eldermf.github.io%2Fportfolio-8caaee?style=for-the-badge&labelColor=303446)](https://eldermf.github.io/portfolio/)
 [![Licença MIT](https://img.shields.io/badge/licença-MIT-ef9f76?style=for-the-badge&labelColor=303446)](LICENSE)
 
-![HTML5](https://img.shields.io/badge/HTML5-e78284?style=flat-square&logo=html5&logoColor=white)
-![CSS3](https://img.shields.io/badge/CSS3-8caaee?style=flat-square&logo=css&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript_puro-e5c890?style=flat-square&logo=javascript&logoColor=303446)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL_17-85c1dc?style=flat-square&logo=postgresql&logoColor=white)
-![Supabase](https://img.shields.io/badge/Supabase-a6d189?style=flat-square&logo=supabase&logoColor=303446)
-![Deno](https://img.shields.io/badge/Edge_Functions-ca9ee6?style=flat-square&logo=deno&logoColor=white)
-![Telegram](https://img.shields.io/badge/Telegram_Bot-99d1db?style=flat-square&logo=telegram&logoColor=303446)
-![Catppuccin](https://img.shields.io/badge/Catppuccin-Frappé_%2B_Latte-f4b8e4?style=flat-square&labelColor=303446)
+[![HTML5](https://img.shields.io/badge/HTML5-e78284?style=flat-square&logo=html5&logoColor=white)](https://developer.mozilla.org/pt-BR/docs/Web/HTML)
+[![CSS3](https://img.shields.io/badge/CSS3-8caaee?style=flat-square&logo=css&logoColor=white)](https://developer.mozilla.org/pt-BR/docs/Web/CSS)
+[![JavaScript](https://img.shields.io/badge/JavaScript_puro-e5c890?style=flat-square&logo=javascript&logoColor=303446)](https://developer.mozilla.org/pt-BR/docs/Web/JavaScript)
+[![PostgreSQL](https://img.shields.io/badge/PostgreSQL_17-85c1dc?style=flat-square&logo=postgresql&logoColor=white)](https://www.postgresql.org/docs/17/)
+[![Supabase](https://img.shields.io/badge/Supabase-a6d189?style=flat-square&logo=supabase&logoColor=303446)](https://supabase.com/docs)
+[![Deno](https://img.shields.io/badge/Edge_Functions-ca9ee6?style=flat-square&logo=deno&logoColor=white)](https://supabase.com/docs/guides/functions)
+[![Telegram](https://img.shields.io/badge/Telegram_Bot-99d1db?style=flat-square&logo=telegram&logoColor=303446)](https://core.telegram.org/bots/api)
+[![Catppuccin](https://img.shields.io/badge/Catppuccin-Frappé_%2B_Latte-f4b8e4?style=flat-square&labelColor=303446)](https://catppuccin.com/palette)
 
 <br>
 
