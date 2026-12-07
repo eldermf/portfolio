@@ -476,7 +476,12 @@
   const count  = $("#char-count");
   const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-  msgEl?.addEventListener("input", () => { count.textContent = `${msgEl.value.length} / 5000`; });
+  msgEl?.addEventListener("input", () => {
+    const n = msgEl.value.trim().length;
+    count.textContent = n < 10 ? `${n} / 5000 · mín. 10` : `${n} / 5000`;
+    count.style.color = n > 0 && n < 10 ? "var(--ctp-peach)" : "";
+    if (n >= 10) msgEl.classList.remove("invalid");
+  });
 
   function setNotice(text, kind) {
     notice.textContent = text;
@@ -498,9 +503,11 @@
     if (errors.length) {
       errors.forEach((s) => $(s).classList.add("invalid"));
       $(errors[0]).focus();
-      setNotice(errors.includes("#c-email") && nome && mensagem.length >= 10
-        ? "⚠ Insira um e-mail válido."
-        : "⚠ Preencha nome, e-mail válido e uma mensagem com pelo menos 10 caracteres.", "err");
+      const msgs = [];
+      if (errors.includes("#c-nome"))  msgs.push("informe seu nome");
+      if (errors.includes("#c-email")) msgs.push("insira um e-mail válido");
+      if (errors.includes("#c-msg"))   msgs.push(`a mensagem precisa ter pelo menos 10 caracteres (faltam ${10 - mensagem.length})`);
+      setNotice("⚠ " + msgs.join("; ").replace(/^./, (c) => c.toUpperCase()) + ".", "err");
       return;
     }
 
