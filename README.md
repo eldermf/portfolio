@@ -266,6 +266,6 @@ Distribuído sob a licença **MIT**. Veja [`LICENSE`](LICENSE).
 eldermf@jarwis ~> echo "Feito com ♥ no Arch Linux / CachyOS · fish 4.9.3 · Catppuccin Frappé"
 ```
 
-**Elder M. Fouraux** · 2026 · [github.com/eldermf](https://github.com/eldermf) · [linkedin.com/in/eldermf](https://linkedin.com/in/eldermf)
+**Elder M. Fouraux** · 2026 · [github.com/eldermf](https://github.com/eldermf) · [linkedin.com/in/elder-m-fouraux](https://www.linkedin.com/in/elder-m-fouraux/)
 
 </div>
